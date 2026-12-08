@@ -96,7 +96,7 @@ def simulate_layers(lam: float, sampler, layers: list, n_sims: int, seed: int = 
     rng = np.random.default_rng(seed)
     n = rng.poisson(lam, n_sims)
     x = sampler(rng, int(n.sum()))
-    owner = np.repeat(np.arange(n_sims), n)
+    owner = np.repeat(np.arange(n_sims), np.asarray(n, dtype=np.intp))
     out = {"gross": np.bincount(owner, weights=x, minlength=n_sims)}
     for a, l in layers:
         out[f"{l:,.0f} xs {a:,.0f}"] = np.bincount(owner, weights=layer(x, a, l), minlength=n_sims)
