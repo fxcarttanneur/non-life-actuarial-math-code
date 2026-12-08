@@ -1,19 +1,65 @@
-# Non-Life Insurance Actuarial Mathematics: Python Code
+# Practical Introduction to Non-Life Insurance Actuarial Mathematics
 
-Code for the book *Practical Introduction to Non-Life Insurance Actuarial Mathematics: Claims,
-Reserves, Pricing and Reinsurance with Python* by F.-X. Cart-Tanneur.
+### Claims, Reserves, Pricing and Reinsurance — with Python
 
-Every figure in the book is produced by this code, and every figure quoted in the text is
-checked by the tests in `tests/`.
+**Companion repository for the book**
 
-## Three ways to use the code
+**Book on Amazon: coming soon**
 
-1. **Run in your browser, nothing to install.** Open
-   **https://fxcarttanneur.github.io/non-life-actuarial-math-code**: a JupyterLab session runs in your browser (JupyterLite, Python compiled to
-   WebAssembly). Open any notebook in `notebooks/` and run its cells. The first run of a
-   session takes a few seconds to load Python. Your changes stay in your browser only.
-2. **Download.** Use *Code > Download ZIP* on this page, or
-   [download the ZIP](https://github.com/fxcarttanneur/non-life-actuarial-math-code/archive/refs/heads/main.zip) directly.
+This repository provides the Python code, Jupyter notebooks and accompanying resources for *Practical Introduction to Non-Life Insurance Actuarial Mathematics* by F.-X. Cart-Tanneur.
+
+The purpose of the book and its companion resources is to connect the mathematical foundations of non-life (general, or property and casualty) insurance with practical applications. Each method is introduced intuitively, developed mathematically and illustrated through worked examples that can be reproduced, explored and modified using Python.
+
+The repository is designed to support independent study, university coursework, examination preparation and practical exploration of non-life actuarial mathematics.
+
+---
+
+## What the book covers
+
+The book develops the principal methods used in reserving, pricing and reinsurance for general insurance, in 28 chapters grouped in seven parts.
+
+Topics include:
+
+- **Getting started:** the vocabulary of general insurance and the preparation of policy and claim data.
+- **Claims and ultimate losses:** development triangles, the development, expected, Bornhuetter–Ferguson, Benktander, Cape Cod and frequency–severity methods, and the selection of an ultimate estimate.
+- **Loss models:** frequency and severity distributions, deductibles and limits, aggregate losses, safety loading and ruin.
+- **From losses to premiums:** pure premium, trending, indicated rates, generalized linear models, increased limits, credibility, experience rating and bonus-malus.
+- **Practical reserving topics:** changing conditions, unallocated loss adjustment expenses, reserve variability (Mack and bootstrap), discounting and risk margins, premium liabilities and actual-to-expected monitoring.
+- **Reinsurance in practice:** proportional and excess-of-loss treaties, pricing an excess-of-loss cover, and reserving for ceded claims.
+- **A complete worked case:** pricing and reserving a general insurance portfolio from data to actuarial report.
+
+## Python and Jupyter resources
+
+The accompanying code is an integral part of the learning approach. Every figure in the book is produced by this code, and every figure quoted in the text is checked by the tests in `tests/`.
+
+It allows readers to:
+
+- Reproduce the numerical examples developed in the book.
+- Explore reserving and pricing calculations through Python.
+- Compare each estimate with the true value, since the examples use a simulated portfolio whose ultimate cost is known.
+- Modify parameters and investigate their impact on reserves, premiums and reinsurance costs.
+- Develop a practical understanding of the methods used in daily actuarial work.
+
+The resources are intended to complement the explanations in the book, not replace them.
+
+## Who is this resource for?
+
+This book and repository are intended for:
+
+- **University students** studying actuarial science, mathematics, statistics, finance or insurance.
+- **Lecturers and academics** looking for practical examples to complement non-life actuarial courses.
+- **Actuarial examination candidates** preparing for the general insurance examinations of the SOA and CAS.
+- **Junior actuaries and insurance professionals** seeking the methods of reserving and pricing work in one place.
+- **Analysts and data scientists** working with insurance data who want the actuarial reasoning behind the numbers.
+
+No prior knowledge of insurance is assumed. Some knowledge of probability and statistics and basic familiarity with Python will be helpful.
+
+## How to use this repository
+
+The repository is intended to be used alongside the book. There are three ways to use the code:
+
+1. **Run in your browser, nothing to install.** Open **https://fxcarttanneur.github.io/non-life-actuarial-math-code**: a JupyterLab session runs in your browser (JupyterLite). Open any notebook in `notebooks/` and run its cells. The first run takes a few seconds to load Python; your changes stay in your browser only.
+2. **Download.** Use *Code > Download ZIP* on this page, or [download the ZIP](https://github.com/fxcarttanneur/non-life-actuarial-math-code/archive/refs/heads/main.zip) directly.
 3. **Clone.** `git clone https://github.com/fxcarttanneur/non-life-actuarial-math-code.git`
 
 To run locally (Python 3.11 or later):
@@ -24,7 +70,9 @@ python -m pytest tests          # checks every figure quoted in the book
 jupyter lab                     # then open notebooks/
 ```
 
-## Code by chapter
+Run the examples, then modify the assumptions and parameters to investigate alternative scenarios.
+
+### Code by chapter
 
 | Chapter | Module | Notebook | Online |
 |---|---|---|---|
@@ -64,10 +112,9 @@ jupyter lab                     # then open notebooks/
 | **Part VII: A Complete Worked Case** | | | |
 | 28. A Complete Worked Case: Pricing and Reserving a General Insurance Portfolio | [`gicase.py`](src/gicase.py) | [`ch28_worked_case.ipynb`](notebooks/ch28_worked_case.ipynb) | [Run in browser](https://fxcarttanneur.github.io/non-life-actuarial-math-code/lab/index.html?path=notebooks/ch28_worked_case.ipynb) |
 
-Each notebook contains the code blocks of its chapter, in an order that runs from top to
-bottom. Comments after `#` give the values printed in the book.
+Each notebook contains the code blocks of its chapter, in an order that runs from top to bottom. Comments after `#` give the values printed in the book.
 
-## Layout
+### Layout
 
 | Folder | Contents |
 |---|---|
@@ -75,18 +122,37 @@ bottom. Comments after `#` give the values printed in the book.
 | `notebooks/` | One notebook per chapter |
 | `tests/` | Tests that reproduce the figures quoted in the book |
 
-All examples use a simulated motor portfolio generated by the code itself (`synthetic_history`
-in `src/gitriangle.py`), so no data files are needed and every estimate can be compared with
-the true value.
+All examples use a simulated motor portfolio generated by the code itself (`synthetic_history` in `src/gitriangle.py`), so no data files are needed.
 
-## Notes
+### Notes
 
-- The cross-checks against the `chainladder` package (Chapters 3 and 4) are skipped in the
-  browser, where that package is not available; install it locally to run them.
-- Simulations use fixed seeds; results match the book exactly with the versions in
-  `requirements.txt` and within sampling error otherwise.
+- The cross-checks against the `chainladder` package (Chapters 3 and 4) are skipped in the browser, where that package is not available; install it locally to run them.
+- Simulations use fixed seeds; results match the book exactly with the versions in `requirements.txt` and within sampling error otherwise.
+
+## About the author
+
+**F.-X. Cart-Tanneur** holds an MSc in Finance from Paris II University and is an alumnus of IMD Business School.
+
+With more than two decades of experience in the insurance industry, particularly in capital, risk management and finance, he brings practical industry experience to the methods used in reserving, pricing and reinsurance.
+
+His objective in writing this book is to provide students and young professionals with a solid mathematical foundation, combining theoretical rigour with practical applications.
+
+---
+
+## Book and resources
+
+📖 **Book:** *Practical Introduction to Non-Life Insurance Actuarial Mathematics* – Amazon (coming soon)
+
+💻 **Code and notebooks:** [Non-Life Actuarial Mathematics – GitHub](https://github.com/fxcarttanneur/non-life-actuarial-math-code)
+
+▶️ **Run in your browser:** [https://fxcarttanneur.github.io/non-life-actuarial-math-code](https://fxcarttanneur.github.io/non-life-actuarial-math-code)
+
+📘 **Companion book:** [Practical Introduction to Life Actuarial Mathematics – Amazon](https://www.amazon.com/dp/B0HRKQ1HJD)
 
 ## License
 
-The code is released under the MIT License (see `LICENSE`). The text of the book is
-copyright F.-X. Cart-Tanneur, all rights reserved.
+The code is released under the MIT License (see `LICENSE`). The text of the book is copyright F.-X. Cart-Tanneur, all rights reserved.
+
+---
+
+*The book and its accompanying computational resources aim to make non-life actuarial mathematics more accessible, practical and reproducible for students, academics and professionals.*
