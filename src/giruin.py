@@ -70,7 +70,7 @@ def simulate_ruin(u: float, lam: float, c: float, severity_sampler, horizon: flo
     order = np.lexsort((t, path))
     t = t[order]
     x = severity_sampler(rng, total)
-    start = np.concatenate([[0], np.cumsum(n)[:-1]])
+    start = np.concatenate([[0], np.cumsum(n)[:-1]]).astype(np.intp)
     cum = np.cumsum(x)
     base = np.repeat(np.concatenate([[0.0], cum])[start], np.asarray(n, dtype=np.intp))
     surplus = u + c * t - (cum - base)
