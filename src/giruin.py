@@ -65,14 +65,14 @@ def simulate_ruin(u: float, lam: float, c: float, severity_sampler, horizon: flo
     rng = np.random.default_rng(seed)
     n = rng.poisson(lam * horizon, n_paths)
     total = int(n.sum())
-    path = np.repeat(np.arange(n_paths), n)
+    path = np.repeat(np.arange(n_paths), np.asarray(n, dtype=np.intp))
     t = rng.uniform(0, horizon, total)
     order = np.lexsort((t, path))
     t = t[order]
     x = severity_sampler(rng, total)
     start = np.concatenate([[0], np.cumsum(n)[:-1]])
     cum = np.cumsum(x)
-    base = np.repeat(np.concatenate([[0.0], cum])[start], n)
+    base = np.repeat(np.concatenate([[0.0], cum])[start], np.asarray(n, dtype=np.intp))
     surplus = u + c * t - (cum - base)
     ruined = np.zeros(n_paths, bool)
     has = n > 0

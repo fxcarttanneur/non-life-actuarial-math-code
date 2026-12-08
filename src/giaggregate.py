@@ -94,7 +94,7 @@ def simulate(n_sims: int, count_sampler, severity_sampler, seed: int = 11) -> np
     rng = np.random.default_rng(seed)
     n = count_sampler(rng, n_sims)
     x = severity_sampler(rng, int(n.sum()))
-    owner = np.repeat(np.arange(n_sims), n)
+    owner = np.repeat(np.arange(n_sims), np.asarray(n, dtype=np.intp))
     return np.bincount(owner, weights=x, minlength=n_sims)
 
 

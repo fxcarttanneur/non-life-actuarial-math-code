@@ -126,7 +126,7 @@ def synthetic_portfolio(n_policies: int = 5_000, year: int = 2025, frequency: fl
                              "vehicle": vehicle, "premium": premium})
     term = (policies["end"] - policies["start"]).dt.days + 1
     n_claims = rng.poisson(frequency * rel * term / 365)
-    idx = np.repeat(np.arange(n_policies), n_claims)
+    idx = np.repeat(np.arange(n_policies), np.asarray(n_claims, dtype=np.intp))
     offset = np.floor(rng.uniform(0, 1, idx.size) * term.to_numpy()[idx]).astype(int)
     acc = policies["start"].to_numpy()[idx] + pd.to_timedelta(offset, unit="D").to_numpy()
     delay = np.floor(rng.exponential(mean_report_delay, idx.size)).astype(int)

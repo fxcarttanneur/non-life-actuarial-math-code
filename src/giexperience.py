@@ -40,7 +40,7 @@ def simulate_fleet_losses(n_sims: int, lam: float, mu: float, sigma: float, seed
     rng = np.random.default_rng(seed)
     n = rng.poisson(lam, n_sims)
     x = rng.lognormal(mu, sigma, int(n.sum()))
-    return np.bincount(np.repeat(np.arange(n_sims), n), weights=x, minlength=n_sims)
+    return np.bincount(np.repeat(np.arange(n_sims), np.asarray(n, dtype=np.intp)), weights=x, minlength=n_sims)
 
 
 # ----------------------------------------------------------- bonus-malus
