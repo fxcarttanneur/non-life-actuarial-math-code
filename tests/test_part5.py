@@ -189,8 +189,8 @@ def test_bootstrap(paid, boot):
     s = summarize(boot["reserves"])
     assert [round(s[k]) for k in ("mean", "sd", "q50", "q75", "q90", "q95", "q99.5")] == \
         [2173623, 247953, 2163175, 2330695, 2497112, 2602680, 2877097]
-    true = 13134540 - mack(paid)["latest"].sum()
-    assert round(true) == 2531477 and round((boot["reserves"] <= true).mean(), 2) == 0.92
+    true = 13134541.29 - mack(paid)["latest"].sum()
+    assert round(true) == 2531478 and round((boot["reserves"] <= true).mean(), 2) == 0.92
     qs = [round(np.quantile(odp_bootstrap(paid, 1000, seed=k)["reserves"], 0.995)) for k in range(1, 6)]
     assert (min(qs), max(qs)) == (2822012, 2967596)
 
