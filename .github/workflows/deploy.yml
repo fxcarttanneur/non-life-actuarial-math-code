@@ -25,7 +25,7 @@ jobs:
       - name: Install JupyterLite
         run: python -m pip install "jupyterlite-core==0.8.7" "jupyterlite-pyodide-kernel==0.8.7" jupyterlab_server
       - name: Build the site
-        run: mkdir -p content && cp -r notebooks src README.md content/ && jupyter lite build --contents content --output-dir dist && cp landing.html dist/index.html && touch dist/.nojekyll
+        run: mkdir -p content && cp -r notebooks src data README.md content/ && jupyter lite build --contents content --output-dir dist && cp landing.html dist/index.html && touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
