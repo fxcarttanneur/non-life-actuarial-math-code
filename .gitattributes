@@ -1,0 +1,2 @@
+# keep the CAS files byte for byte (their checksums are tested)
+data/cas/*.csv -text
