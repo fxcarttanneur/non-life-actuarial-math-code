@@ -1,6 +1,6 @@
 # Practical Introduction to Non-Life Actuarial Mathematics
 
-### Claims, Reserves, Pricing and Reinsurance — with Python
+### Claims, Reserves, Pricing and Reinsurance with Python
 
 **Companion repository for the book**
 
