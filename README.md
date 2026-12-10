@@ -4,7 +4,7 @@
 
 **Companion repository for the book**
 
-**Book on Amazon: coming soon**
+[**Get the book on Amazon**](https://www.amazon.com/dp/B0HVFQHHZG)
 
 This repository provides the Python code, Jupyter notebooks and accompanying resources for *Practical Introduction to Non-Life Actuarial Mathematics* by F.-X. Cart-Tanneur.
 
@@ -146,7 +146,7 @@ His objective in writing this book is to provide students and young professional
 
 ## Book and resources
 
-📖 **Book:** *Practical Introduction to Non-Life Actuarial Mathematics* – Amazon (coming soon)
+📖 **Book:** [Practical Introduction to Non-Life Actuarial Mathematics – Amazon](https://www.amazon.com/dp/B0HVFQHHZG)
 
 💻 **Code and notebooks:** [Non-Life Actuarial Mathematics – GitHub](https://github.com/fxcarttanneur/non-life-actuarial-math-code)
 
