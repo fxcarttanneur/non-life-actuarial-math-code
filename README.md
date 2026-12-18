@@ -6,11 +6,13 @@
 
 [**Get the book on Amazon**](https://www.amazon.com/dp/B0HVFQHHZG)
 
+📄 **[Formula quick reference](QUICK_REFERENCE.md)** ([PDF](QUICK_REFERENCE.pdf)): ten key reserving, loss-model, credibility and reinsurance formulas, each with a Python snippet that checks it.
+
 This repository provides the Python code, Jupyter notebooks and accompanying resources for *Practical Introduction to Non-Life Actuarial Mathematics* by F.-X. Cart-Tanneur.
 
 The purpose of the book and its companion resources is to connect the mathematical foundations of non-life (general, or property and casualty) insurance with practical applications. Each method is introduced intuitively, developed mathematically and illustrated through worked examples that can be reproduced, explored and modified using Python.
 
-The repository is designed to support independent study, university coursework, examination preparation and practical exploration of non-life actuarial mathematics.
+The repository is designed to support independent study, university coursework, examination preparation and practical exploration of non-life actuarial mathematics. It follows the SOA general insurance track (GI 101 and GI 301) and overlaps the CAS ratemaking, reserving and loss-model examinations: chain ladder, Bornhuetter–Ferguson, Cape Cod, Mack, Panjer recursion, Bühlmann credibility, GLM ratemaking and excess-of-loss pricing.
 
 ---
 
