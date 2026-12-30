@@ -4,6 +4,8 @@
 
 **Companion repository for the book**
 
+**[Run the notebooks in your browser](https://fxcarttanneur.github.io/non-life-actuarial-math-code)**: free, no installation, no account.
+
 [**Get the book on Amazon**](https://www.amazon.com/dp/B0HVFQHHZG)
 
 📄 **[Formula quick reference](QUICK_REFERENCE.md)** ([PDF](QUICK_REFERENCE.pdf)): ten key reserving, loss-model, credibility and reinsurance formulas, each with a Python snippet that checks it.
